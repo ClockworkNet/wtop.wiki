@@ -1,1 +1,1 @@
-Welcome to the wtop-clockwork wiki!
+Welcome to the wtop wiki!
