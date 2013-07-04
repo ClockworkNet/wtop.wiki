@@ -1,2 +1,1 @@
-- [[Changelog]]
-- [[References]]
+Welcome to the wtop-clockwork wiki!
