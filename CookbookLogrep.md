@@ -87,7 +87,7 @@ $ logrep -o 'avg(msec),country' -s '10:1'
 
 
 ## Top referring domains that are not from 'example.com':
-```
+```plain
 $ logrep -o 'refdom,count(*)' -f 'refdom!~example.com' -s '10:2'
 
 -	852
