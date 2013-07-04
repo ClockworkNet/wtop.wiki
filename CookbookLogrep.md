@@ -3,7 +3,7 @@ Logrep is a very flexible query language for ad-hoc analysis of webserver logs. 
 
 ## Average response time and deviation by URL class:
 
-```
+```plain
 $ logrep -o 'count(*),avg(msec),dev(msec),class' -s '30:1,2:desc'
 
 91420	79.78	9.90	img
@@ -18,7 +18,7 @@ $ logrep -o 'count(*),avg(msec),dev(msec),class' -s '30:1,2:desc'
 
 
 ## Top 404 Not Found and 500 Error URLs:
-```
+```plain
 $ logrep -f 'status>399' -o 'count(*),status,url' -s '10:1'
 
 7	404	/about.hmtl
@@ -32,7 +32,7 @@ $ logrep -f 'status>399' -o 'count(*),status,url' -s '10:1'
 
 
 ## Look at the last 10,000 lines for requests from a particular IP address:
-```
+```plain
 $ logrep -l 10000 -f 'ip~192.168.23' -o ts,url
 
 1212742764	/Alicyn-YpKY1Ip
@@ -47,7 +47,7 @@ $ logrep -l 10000 -f 'ip~192.168.23' -o ts,url
 ```
 
 ## Quick spot-check of requests by status code:
-```
+```plain
 $ logrep -o 'status,count(*),avg(msec),min(msec),max(msec)'
 
 304	1542	4.28	0	694
@@ -58,7 +58,7 @@ $ logrep -o 'status,count(*),avg(msec),min(msec),max(msec)'
 ```
 
 ## How are the crawlers hitting your site, broken down by day?
-```
+```plain
 $ logrep --robots-only --output 'botname,year,month,day,count(*),avg(msec),dev(msec)' --sort '30:2,3,4:asc' 
 
 Google	2008	6	6	7	888.86	0.70
@@ -70,7 +70,7 @@ Slurp	2008	6	6	19	1095.79	1.64
 ```
 
 ## Slowest countries?
-```
+```plain
 $ logrep -o 'avg(msec),country' -s '10:1'
 
 2231.00	Pakistan
@@ -104,7 +104,7 @@ malayalampadam.com	13
 
 
 ===Keep a watch out for slow requests as they happen:===
-```
+```plain
 $ logrep -m tail -f 'msec>1000' -o 'ts,ip,msec,class,url'
 
 1214147493	127.0.0.1	13280	foo	/foo/
