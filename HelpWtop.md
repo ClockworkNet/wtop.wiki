@@ -34,4 +34,4 @@ The garbage between min/max is a histogram of response times, to give you an ide
 There are a few possible reasons:
 1. Your `LOG_FORMAT` is not matching your log file data. See [installation notes](Install) for some common gotchas.
 2. wtop can't read your log file. Make sure `LOG_ROOT` and `LOG_FILE` are correct, and try running `logrep -m tail` to see if anything pops out.
-3. Your traffic volume may be too low to register on wtop. By default wtop will not show traffic for URL classes whose volume is less than 0.2 requests per second. See the MIN_RPS variable in [wtop.cfg](Install)
+3. Your traffic volume may be too low to register on wtop. By default wtop will not show traffic for URL classes whose volume is less than 0.2 requests per second. See the MIN_RPS variable in [wtop.cfg](https://github.com/ClockworkNet/wtop/blob/master/wtop.cfg)
