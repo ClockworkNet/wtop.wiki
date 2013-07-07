@@ -12,6 +12,15 @@ Get the latest version from the GitHub [releases](https://github.com/ClockworkNe
 
 ## 3) Installing
 
+### A) on Debian/Ubuntu as a package
+```
+$ sudo aptitude install build-essential
+$ tar xvfz wtop-0.7.tar.gz
+$ cd ./wtop-0.7
+$ dpkg-buildpackage -b -nc -uc -us
+$ dpkg -i ../wtop_0.7_all.deb
+```
+
 ### A) on Linux, Unix, BSD, Mac OSX
 ```
 $ tar xvfz wtop-0.7.tar.gz
