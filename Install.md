@@ -7,15 +7,15 @@
 
 ## 2) Getting wtop
 
-Get the latest version here: **EDIT ME**
+Get the latest version from the GitHub [releases](https://github.com/ClockworkNet/wtop/releases).
 
 
 ## 3) Installing
 
 ### A) on Linux, Unix, BSD, Mac OSX
 ```
-$ tar xvfz wtop-0.6.3.tar.gz
-$ cd ./wtop-0.6.3
+$ tar xvfz wtop-0.7.tar.gz
+$ cd ./wtop-0.7
 $ sudo python setup.py install
 ```
 
@@ -23,7 +23,7 @@ $ sudo python setup.py install
 ### B) Installing on Windows
 Unpack the tar.gz archive
 ```
-   C:\wtop-0.6.3> python.exe setup.py install
+   C:\wtop-0.7> python.exe setup.py install
 ```
 
 This will install the `wtop` and `logrep` programs to your executable path. See [LogrepCookbook the Cookbook] for lots of examples and useful queries, and [UsingLogrep] for a full explanation of the command-line options.
