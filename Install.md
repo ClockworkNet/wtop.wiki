@@ -13,7 +13,7 @@ Get the latest version from the GitHub [releases](https://github.com/ClockworkNe
 ## 3) Installing
 
 ### A) on Debian/Ubuntu as a package
-```
+```plain
 $ sudo aptitude install build-essential
 $ tar xvfz wtop-0.7.tar.gz
 $ cd ./wtop-0.7
@@ -22,7 +22,7 @@ $ dpkg -i ../wtop_0.7_all.deb
 ```
 
 ### A) on Linux, Unix, BSD, Mac OSX
-```
+```plain
 $ tar xvfz wtop-0.7.tar.gz
 $ cd ./wtop-0.7
 $ sudo python setup.py install
@@ -31,7 +31,7 @@ $ sudo python setup.py install
 
 ### B) Installing on Windows
 Unpack the tar.gz archive
-```
+```plain
    C:\wtop-0.7> python.exe setup.py install
 ```
 
