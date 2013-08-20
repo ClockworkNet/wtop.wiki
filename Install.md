@@ -12,7 +12,7 @@ Get the latest version from the GitHub [releases](https://github.com/ClockworkNe
 
 ## 3. Installing
 
-This will install the `wtop` and `logrep` programs to your executable path. See [CookbookLogrep the Cookbook] for lots of examples and useful queries, and [UsingLogrep] for a full explanation of the command-line options.
+This will install the `wtop` and `logrep` programs to your executable path. See [[CookbookLogrep]] for lots of examples and useful queries, and [[HelpLogrep]] for a full explanation of the command-line options.
 
 
 ### BSD, Mac OS X, Linux and Unix
