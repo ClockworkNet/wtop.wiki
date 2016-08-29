@@ -81,13 +81,15 @@ logrep  [--mode MODE] [--include | --exclude CLASSES] [-H | -R]
                      on numeric fields such as bytes and msec. Any
                      non-aggregate fields in the list will be used to
                      group records together.
-                        count(*)
-                        avg(FIELD)   mean average
-                        min(FIELD)   lowest seen value
-                        max(FIELD)   highest seen value
-                        sum(FIELD)   summation of all values
-                        var(FIELD)   population variance
-                        dev(FIELD)   deviation (square root of variance)
+                        avg(FIELD)  mean average
+                        count(*)    record count
+                        dev(FIELD)  deviation (square root of variance)
+                        iqm(FIELD)  Interquartile Mean (see IQM below)
+                        max(FIELD)  highest seen value
+                        min(FIELD)  lowest seen value
+                        miqm(FIELD) moving interquartile mean (see IQM below)
+                        sum(FIELD)  summation of all values
+                        var(FIELD)  population variance
 
                      Example (grouped by status):
                      $ logrep -o 'status,count(*),avg(msec)'
@@ -105,11 +107,11 @@ logrep  [--mode MODE] [--include | --exclude CLASSES] [-H | -R]
 
                      Example (total bytes sent, by hour & minute)
                      $ logrep -o 'hour,minute,sum(bytes)' -s'3600:1,2:a'
-                        12	0	1895927
-                        12	1	7418972
-                        12	2	2103828
-                        12	3	7419371
-                        12	4	1680468
+                        12  0   1895927
+                        12  1   7418972
+                        12  2   2103828
+                        12  3   7419371
+                        12  4   1680468
                         ...
 
                      Example (the 10 most popular URLs):
@@ -122,14 +124,24 @@ logrep  [--mode MODE] [--include | --exclude CLASSES] [-H | -R]
    -l LAST_N         (grep mode) Only read the last N log lines.
    --last
 
-
    -c CFG_FILE       Feed logrep a custom config file. By default it
-   --config          will use:
-                        /etc/wtop.cfg         (Linux, BSD, OSX, etc)
-                        Python sys.prefix     (Windows)
+   --config          will search for a file to use in the following
+                     order:
 
+                        VirtualEnv + /etc/wtop.cfg
+                        PYTHONUSERBASE + /etc/wtop.cfg
+                        USER_BASE + /etc/wtop.cfg
+                        Python Lib + /etc/wtop.cfg
+                        /etc/wtop.cfg
+
+                        Platform appropriate path separaters are used.
 
    -q, --quiet       Quiet mode. Does not print warnings to stderr.
+
+   -d, --debug       Print debug messages to stderr.
+
+   --line-buffered   Force output to be line buffered. By defaut, output is
+                     buffered when standard output is not a tty.
 
    LOG_FILE          The path to a log file. By default logrep will
                      read from the file path specified in wtop.cfg
@@ -140,6 +152,10 @@ logrep  [--mode MODE] [--include | --exclude CLASSES] [-H | -R]
     will enable two extra fields for filtering and output: country
     (eg "United Kingdom"), and cc (ISO-639 country code, eg "UK"). These
     are a *guess* at the country the HTTP client is from.
+
+ IQM:
+    logrep will use the python-iqm module if it is installed. This will
+    enable two extra aggregation fields: iqm, miqm
 
  KNOWN BUG:
     Some installations of Apache have HostnameLookups defaulted to On.
@@ -166,4 +182,7 @@ logrep  [--mode MODE] [--include | --exclude CLASSES] [-H | -R]
  Get maximum response size and average response time for requests
  grouped by URL class:
      $ logrep -o 'class,max(bytes),avg(msec)' access.log
+
+
+0.7.9   2014 Oct 03     https://github.com/ClockworkNet/wtop
 ```
